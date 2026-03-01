@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Password Strength Checker</h1>
+        <p class="description">Is your password safe?</p>
+        
+        <div class="input-group">
+            <label for="password">Enter you password:</label>
+            <input type="password" id="password">
+            <button type="button" onclick="togglePassword()" class="toggle-btn">👁️</button>
+        </div>
+        
+        <div class="strength-meter">
+            <div class="strength-bar" id="strengthBar"></div>
+        </div>
+
+        <div class="strength-text" id="strengthText">Here will show your password strength</div>
+
+        <div class="result-container" id="resultContainer">
+            <p>It would take</p>
+            <h2 id="crackTime">0hr 0m 0sec</h2>
+            <p>to crack your password</p>
+        </div>
+        
+        <div class="requirements">
+            <h3>Password Requirements:</h3>
+            <ul id="requirements">
+                <li id="length">At least 8 characters</li>
+                <li id="uppercase">At least 1 uppercase letter</li>
+                <li id="lowercase">At least 1 lowercase letter</li>
+                <li id="number">At least 1 number</li>
+                <li id="special">At least 1 special character</li>
+            </ul>
+        </div>
+
+        <div class="firebase-status hidden" id="firebaseStatus">
+            <small>Connected to Firebase Cloud</small>
+        </div>
+    </div>
+
+    <script type="module" src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #f9f95f 0%, #ff6d60 100%);
+    min-height:100vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width:500px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.9em;
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group label{
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+input[type="password"], input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: monospace;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.toggle-btn{
+    position: absolute;
+    right: 15px;
+    top: 70%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.strength-meter {
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.4s ease;
+    border-radius: 6px;
+    position: relative;
+}
+
+.strength-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%);}
+    100% { transform: translateX(100%);}
+}
+
+.strength-text {
+    text-align:center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.result-container {
+    text-align:center;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.result-container.reset {
+    background: #f8f9fa;
+    border-color: #e9ecef;
+    color: #666;
+}
+
+.requirements {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.requirements h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.requirements ul {
+    list-style: none;
+}
+
+.requirements li {
+    padding: 8px 0;
+    position: relative;
+    padding-left: 35px;
+    font: size 0.9em;
+    transition: all 0.3s ease;
+}
+
+.requirements li.valid {
+    color: #28a745;
+}
+
+.requirements li.valid:before {
+    content: "✓";
+    color: #28a745;
+}
+
+.firebase-status {
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    color: #155724;
+}
+
+.hidden {
+    display: none;
+}
+
+.very-weak {
+    background: linear-gradient(90deg, #dc3545, #c82333);
+}
+
+.weak {
+    background: linear-gradient(90deg, #fd7e14, #e55100);
+}
+
+.fair {
+    background: linear-gradient(90deg, #ffc107, #ff8f00);
+}
+
+.good {
+    background: linear-gradient(90deg, #20c997, #17a2b8);
+}
+
+.strong {
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.result-container.very-weak {
+    background: #f8d7da;
+    border-color: #f5c6cb;
+    color: #dc3545;
+}
+
+.result-container.weak {
+    background: #fff3e0;      
+    border-color: #fff3e0;    
+    color: #fd7e14;
+}
+
+.result-container.fair {
+    background: #fffbe6;
+    border-color: #fff9e6;
+    color: #ffc107;
+}
+
+.result-container.good {
+    background: #e6f9f5;
+    border-color: #e6f9f5;
+    color: #20c997;
+}
+
+.result-container.strong {
+    background: #e8f5e8;
+    border-color: #e8f5e8;
+    color: #28a745;
+}
+
+@media (max-width: 768px){
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 1.7em;
+    }
+
+    .description {
+        font-size: 0.9em;
+    }
+
+    input[type="password"] input[type="text"] {
+        padding: 12px 45px 12px 12px;
+        font-size: 14px;
+    }
+}
